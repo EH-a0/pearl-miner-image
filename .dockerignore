@@ -1,0 +1,11 @@
+# Minimal Docker build context (< 200 KB)
+*
+!pearl_gpu_aggregator/docker/Dockerfile
+!pearl_gpu_aggregator/docker/start_miner.sh
+!pearl_gpu_miner/Makefile
+!pearl_gpu_miner/src/**
+!pearl_gpu_miner/include/**
+!pearl_gpu_miner/scripts/peryn_stratum_bridge.py
+**/__pycache__
+**/*.pyc
+**/.DS_Store
