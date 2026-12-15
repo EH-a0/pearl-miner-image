@@ -14,14 +14,14 @@
 ARG CUDA_DEVEL_IMAGE=nvidia/cuda:12.8.1-devel-ubuntu22.04
 
 # ------------------------------------------------------------------------------
-# Stage 1: Native Per-Arch Builder (`amd64`: SRBMiner 3.9.0 + Apex sm120a/portable;
+# Stage 1: Native Per-Arch Builder (`amd64`: SRBMiner 3.9.6 + Apex sm120a/portable;
 #          `arm64`: Apex v5.1 GB10 SM 12.1 / compute_120)
 # ------------------------------------------------------------------------------
 FROM ${CUDA_DEVEL_IMAGE} AS builder
 ARG TARGETARCH
 ARG SM121=0
-ARG SRB_URL=https://github.com/doktor83/SRBMiner-Multi/releases/download/3.9.0/SRBMiner-Multi-3-9-0-Linux.tar.gz
-ARG SRB_SHA256=97de152513ab256bf57d966bac35268403fb55a9f184b553846213350790aa7a
+ARG SRB_URL=https://github.com/doktor83/SRBMiner-Multi/releases/download/3.9.6/SRBMiner-Multi-3-9-6-Linux.tar.gz
+ARG SRB_SHA256=30ac2f35c7be8452577c08e8e87bdd2d8243934a49e094c091bbf0b7daa4ecfa
 ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update -qq && \
@@ -38,7 +38,7 @@ RUN set -eux; \
     if [ "${TARGETARCH}" = "amd64" ]; then \
         curl -fsSL --retry 3 --connect-timeout 10 "${SRB_URL}" -o /tmp/srb.tar.gz; \
         echo "${SRB_SHA256}  /tmp/srb.tar.gz" | sha256sum -c -; \
-        tar -xzf /tmp/srb.tar.gz --strip-components=1 -C /out/bin SRBMiner-Multi-3-9-0/SRBMiner-MULTI; \
+        tar -xzf /tmp/srb.tar.gz --strip-components=1 -C /out/bin SRBMiner-Multi-3-9-6/SRBMiner-MULTI; \
         rm -f /tmp/srb.tar.gz; \
         make sm120a; \
         make portable; \
